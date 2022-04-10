@@ -21,6 +21,8 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/ethereum/go-ethereum/consensus"
+
 	"github.com/ethereum/go-ethereum/common"
 	"github.com/ethereum/go-ethereum/core"
 	"github.com/ethereum/go-ethereum/core/state"
@@ -156,6 +158,13 @@ func (eth *Ethereum) stateAtTransaction(block *types.Block, txIndex int, reexec 
 	if err != nil {
 		return nil, vm.BlockContext{}, nil, err
 	}
+	poa, isPoA := eth.Engine().(consensus.Clique)
+	if isPoA {
+		if err := poa.PreHandle(eth.blockchain, block.Header(), statedb); err != nil {
+			return nil, vm.BlockContext{}, nil, err
+		}
+	}
+
 	if txIndex == 0 && len(block.Transactions()) == 0 {
 		return nil, vm.BlockContext{}, statedb, nil
 	}

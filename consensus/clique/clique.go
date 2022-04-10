@@ -19,6 +19,7 @@ package clique
 
 import (
 	"bytes"
+	"encoding/binary"
 	"errors"
 	"fmt"
 	"io"
@@ -28,9 +29,11 @@ import (
 	"time"
 
 	"github.com/ethereum/go-ethereum/accounts"
+	"github.com/ethereum/go-ethereum/accounts/abi"
 	"github.com/ethereum/go-ethereum/common"
 	"github.com/ethereum/go-ethereum/common/hexutil"
 	"github.com/ethereum/go-ethereum/consensus"
+	"github.com/ethereum/go-ethereum/consensus/clique/syscontract"
 	"github.com/ethereum/go-ethereum/consensus/misc"
 	"github.com/ethereum/go-ethereum/core/state"
 	"github.com/ethereum/go-ethereum/core/types"
@@ -170,8 +173,9 @@ func ecrecover(header *types.Header, sigcache *lru.ARCCache) (common.Address, er
 // Clique is the proof-of-authority consensus engine proposed to support the
 // Ethereum testnet following the Ropsten attacks.
 type Clique struct {
-	config *params.CliqueConfig // Consensus engine configuration parameters
-	db     ethdb.Database       // Database to store and retrieve snapshot checkpoints
+	chainConfig *params.ChainConfig  // ChainConfig to execute evm
+	config      *params.CliqueConfig // Consensus engine configuration parameters
+	db          ethdb.Database       // Database to store and retrieve snapshot checkpoints
 
 	recents    *lru.ARCCache // Snapshots for recent block to speed up reorgs
 	signatures *lru.ARCCache // Signatures of recent blocks to speed up mining
@@ -182,15 +186,17 @@ type Clique struct {
 	signFn SignerFn       // Signer function to authorize hashes with
 	lock   sync.RWMutex   // Protects the signer fields
 
+	abi map[string]abi.ABI // Interactive with system contracts
+
 	// The fields below are for testing only
 	fakeDiff bool // Skip difficulty verifications
 }
 
 // New creates a Clique proof-of-authority consensus engine with the initial
 // signers set to the ones provided by the user.
-func New(config *params.CliqueConfig, db ethdb.Database) *Clique {
+func New(chainConfig *params.ChainConfig, db ethdb.Database) *Clique {
 	// Set any missing consensus parameters to their defaults
-	conf := *config
+	conf := *chainConfig.Clique
 	if conf.Epoch == 0 {
 		conf.Epoch = epochLength
 	}
@@ -198,12 +204,16 @@ func New(config *params.CliqueConfig, db ethdb.Database) *Clique {
 	recents, _ := lru.NewARC(inmemorySnapshots)
 	signatures, _ := lru.NewARC(inmemorySignatures)
 
+	abi := syscontract.GetInteractiveABI()
+
 	return &Clique{
-		config:     &conf,
-		db:         db,
-		recents:    recents,
-		signatures: signatures,
-		proposals:  make(map[common.Address]bool),
+		chainConfig: chainConfig,
+		config:      &conf,
+		db:          db,
+		recents:     recents,
+		signatures:  signatures,
+		proposals:   make(map[common.Address]bool),
+		abi:         abi,
 	}
 }
 
@@ -698,6 +708,40 @@ func (c *Clique) APIs(chain consensus.ChainHeaderReader) []rpc.API {
 		Service:   &API{chain: chain, clique: c},
 		Public:    false,
 	}}
+}
+
+func (c *Clique) PreHandle(chain consensus.ChainHeaderReader, header *types.Header, state *state.StateDB) error {
+	if c.chainConfig.DeveloperBlock != nil && c.chainConfig.DeveloperBlock.Cmp(header.Number) == 0 {
+		return syscontract.ApplySystemContractUpgrade(syscontract.SysContractV1, state, header, newChainContext(chain, c), c.chainConfig)
+	}
+	return nil
+}
+
+func (c *Clique) CanCreate(state consensus.StateReader, addr common.Address, height *big.Int) bool {
+	if c.chainConfig.IsDeveloper(height) && c.config.EnableDevVerification {
+		if isDeveloperVerificationEnabled(state) {
+			slot := calcSlotOfDevMappingKey(addr)
+			valueHash := state.GetState(syscontract.DeveloperListContractAddr, slot)
+			// none zero value means true
+			return valueHash.Big().Sign() > 0
+		}
+	}
+	return true
+}
+
+func isDeveloperVerificationEnabled(state consensus.StateReader) bool {
+	compactValue := state.GetState(syscontract.DeveloperListContractAddr, common.Hash{})
+	// Layout of slot 0:
+	// [0   -    9][10-29][  30   ][    31     ]
+	// [zero bytes][admin][enabled][initialized]
+	enabledByte := compactValue.Bytes()[common.HashLength-2]
+	return enabledByte == 0x01
+}
+
+func calcSlotOfDevMappingKey(addr common.Address) common.Hash {
+	p := make([]byte, common.HashLength)
+	binary.BigEndian.PutUint16(p[common.HashLength-2:], uint16(syscontract.DevMappingPosition))
+	return crypto.Keccak256Hash(addr.Hash().Bytes(), p)
 }
 
 // SealHash returns the hash of a block prior to it being sealed.

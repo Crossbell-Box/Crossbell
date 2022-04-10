@@ -92,4 +92,7 @@ var (
 
 	// ErrSenderNoEOA is returned if the sender of a transaction is a contract.
 	ErrSenderNoEOA = errors.New("sender not an eoa")
+
+	// ErrUnauthorizedDeveloper is returned if the sender of a transaction cannot create contract.
+	ErrUnauthorizedDeveloper = errors.New("unauthorized developer")
 )
