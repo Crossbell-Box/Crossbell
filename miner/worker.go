@@ -954,6 +954,7 @@ func (w *worker) commitNewWork(interrupt *int32, noempty bool, timestamp int64) 
 	env := w.current
 	if w.chainConfig.DAOForkSupport && w.chainConfig.DAOForkBlock != nil && w.chainConfig.DAOForkBlock.Cmp(header.Number) == 0 {
 		misc.ApplyDAOHardFork(env.state)
+	}
 	poa, isPoA := w.engine.(consensus.Clique)
 	if isPoA {
 		if err := poa.PreHandle(w.chain, header, env.state); err != nil {
