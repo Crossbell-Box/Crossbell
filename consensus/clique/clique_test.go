@@ -125,3 +125,10 @@ func TestSealHash(t *testing.T) {
 		t.Errorf("have %x, want %x", have, want)
 	}
 }
+
+func TestCalcSlotOfDevMappingKey(t *testing.T) {
+	addr := common.HexToAddress("0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045")
+	slot := calcSlotOfDevMappingKey(addr)
+	t.Log(slot.String())
+	// want: 0x85efa08969febcb72bd7c79e3795763c6a77762d27bd830f8777227bf55e86a3
+}
