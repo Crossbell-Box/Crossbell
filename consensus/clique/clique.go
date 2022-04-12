@@ -718,13 +718,11 @@ func (c *Clique) PreHandle(chain consensus.ChainHeaderReader, header *types.Head
 }
 
 func (c *Clique) CanCreate(state consensus.StateReader, addr common.Address, height *big.Int) bool {
-	if c.chainConfig.IsDeveloper(height) && c.config.EnableDevVerification {
-		if isDeveloperVerificationEnabled(state) {
-			slot := calcSlotOfDevMappingKey(addr)
-			valueHash := state.GetState(syscontract.DeveloperListContractAddr, slot)
-			// none zero value means true
-			return valueHash.Big().Sign() > 0
-		}
+	if c.chainConfig.IsDeveloper(height) && isDeveloperVerificationEnabled(state) {
+		slot := calcSlotOfDevMappingKey(addr)
+		valueHash := state.GetState(syscontract.DeveloperListContractAddr, slot)
+		// none zero value means true
+		return valueHash.Big().Sign() > 0
 	}
 	return true
 }
