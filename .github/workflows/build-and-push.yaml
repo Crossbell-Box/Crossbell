@@ -82,7 +82,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v3
         with:
-          images: ${{ env.IMAGE_NAME_HUB }}
+          images: ${{ env.IMAGE_NAME }}
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v1
         with:
