@@ -1,0 +1,42 @@
+# test building binary
+name: test-build
+on:
+  push:
+    tags:
+      - v*
+    branches:
+      - master
+      - main
+      - develop
+  pull_request:
+permissions:
+  contents: read
+  # Optional: allow read access to pull request. Use with `only-new-issues` option.
+  pull-requests: read
+jobs:
+  tests:
+    name: "Test Build Golang ${{ matrix.go-version }} ${{ matrix.os }}"
+    runs-on: "${{ matrix.os }}"
+    strategy:
+      matrix:
+        go-version: ['1.15']
+        os: [ubuntu-latest]
+    steps:
+      - name: Check out code into Go module directory
+        uses: actions/checkout@v2
+      - name: Set up golang ${{ matrix.go-version }}
+        uses: actions/setup-go@v2
+        with:
+          go-version: ${{ matrix.go-version }}
+      - name: Go mod package cache
+        uses: actions/cache@v2
+        with:
+          path: $GOPATH/pkg/mod
+          key: ${{ runner.os }}-go-${{ matrix.go-version }}-${{ hashFiles('**/go.sum') }}
+      - name: Install C Compiler
+        run: |
+          sudo apt update
+          sudo apt install gcc cmake
+      - name: Build
+        run: |
+          make geth
