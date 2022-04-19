@@ -93,7 +93,7 @@ jobs:
         uses: mikefarah/yq@master
         with:
           cmd: |
-            yq -i '.spec.template.spec.containers[0].image = "${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.version }}"' ./deploy/dev/statefulset.yaml
+            yq -i '.spec.template.spec.containers[0].image = "${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.version }}"' ./deploy/prod/statefulset.yaml
       - run: aws eks update-kubeconfig --region ${{ env.AWS_REGION }} --name production
       - run: |
           kubectl apply -f deploy/prod
