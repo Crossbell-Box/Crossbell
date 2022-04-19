@@ -14,8 +14,8 @@ import (
 )
 
 var (
-	devAdmin        = common.HexToAddress("0x8c23B96f2fb77AaE1ac2832debEE30f09da7af3C")
-	devAdminTestnet = common.HexToAddress("0x8c23B96f2fb77AaE1ac2832debEE30f09da7af3C")
+	devAdmin        = common.HexToAddress("0xb6B8FBaf8103Ba47035CD6ee1Cf3e902f06f9674")
+	devAdminTestnet = common.HexToAddress("0xb6B8FBaf8103Ba47035CD6ee1Cf3e902f06f9674")
 )
 
 const (
