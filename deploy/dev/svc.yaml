@@ -21,11 +21,7 @@ spec:
       protocol: TCP
       port: 8546
       targetPort: 8546
-    - name: pTCP
+    - name: p-tcp
       protocol: TCP
-      port: 10001
-      targetPort: 10001
-    - name: pUDP
-      protocol: UDP
       port: 10001
       targetPort: 10001

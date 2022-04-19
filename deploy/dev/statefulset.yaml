@@ -18,28 +18,33 @@ spec:
     spec:
       terminationGracePeriodSeconds: 30
       containers:
-        - image: IMAGE_NAME
+        - image: rss3/crossbell:master
           imagePullPolicy: Always
           name: crossbell-rpc
           command:
             - geth
             - --datadir=/data
             - --networkid=3737
-            - --port=10001
-            - --http
-            - --http.port=8545
-            - --http.addr=0.0.0.0
-            - --http.api=debug,net,eth,web3,txpool
-            - --ws
-            - --ws.addr=0.0.0.0
-            - --ws.port=8546
-            - --http.corsdomain="*"
-            - --rpc.allow-unprotected-txs
-            - --bootnodes="enode://571369f280bc4c2164655ec9f3b7c0c400c6c24e15e509147e2ea559ed3b8906265151d2f4594c1ef7d5b951bbffddb3ccca2dee3fa5dee101e41aa19940b0c1@34.214.114.59:10001"
-            - --bootnodes="enode://ae7d615a475f935a26175d5698abbf1c154df8a9f773f83c8197a23d35995296fea90007ddc60508f8f691424aff7ff888b14ef589a289a02932e8b136d12315@54.202.178.227:10001"
-            - --bootnodes="enode://5d7d648a1b6f2ef0ecb2ada2e77ca2ee0910597bd2cda1259e8715ba10c3b3570bd2c0e64b29daf7cdd9568df3bb2d8c8519a135786a2fda0fa0b8d70a755b10@34.220.5.58:10001"
-            - --syncmode=full
-            - -gcmode=archive
+            - init
+            - /genesis.json
+              # command:
+              #   - geth
+              #   - --datadir=/data
+              #   - --networkid=3737
+              #   - --port=10001
+              #   - --http
+              #   - --http.port=8545
+              #   - --http.addr=0.0.0.0
+              #   - --http.api=debug,net,eth,web3,txpool
+              #   - --ws
+              #   - --ws.addr=0.0.0.0
+              #   - --ws.port=8546
+              #   - --http.corsdomain="*"
+              #   - --rpc.allow-unprotected-txs
+              #   - --bootnodes
+              #   - "enode://571369f280bc4c2164655ec9f3b7c0c400c6c24e15e509147e2ea559ed3b8906265151d2f4594c1ef7d5b951bbffddb3ccca2dee3fa5dee101e41aa19940b0c1@34.214.114.59:10001,enode://ae7d615a475f935a26175d5698abbf1c154df8a9f773f83c8197a23d35995296fea90007ddc60508f8f691424aff7ff888b14ef589a289a02932e8b136d12315@54.202.178.227:10001,enode://5d7d648a1b6f2ef0ecb2ada2e77ca2ee0910597bd2cda1259e8715ba10c3b3570bd2c0e64b29daf7cdd9568df3bb2d8c8519a135786a2fda0fa0b8d70a755b10@34.220.5.58:10001"
+              #   - --syncmode=full
+              #   - -gcmode=archive
           ports:
             - containerPort: 10001
               protocol: UDP
