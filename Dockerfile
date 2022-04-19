@@ -16,8 +16,9 @@ FROM alpine:latest
 
 RUN apk add --no-cache ca-certificates
 COPY --from=builder /go-ethereum/build/bin/geth /usr/local/bin/
+COPY --from=builder /go-ethereum/genesis.json /genesis.json
 
-EXPOSE 8545 8546 30303 30303/udp
+EXPOSE 8545 8546 10001 10001/udp
 ENTRYPOINT ["geth"]
 
 # Add some metadata labels to help programatic image consumption
