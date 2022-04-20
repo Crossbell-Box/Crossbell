@@ -44,7 +44,7 @@ spec:
             - phx.server
           envFrom:
             - secretRef:
-              name: blockscout-secret
+                name: blockscout-secret
           ports:
             - containerPort: 4000
               protocol: TCP
