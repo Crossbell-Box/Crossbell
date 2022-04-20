@@ -5,7 +5,7 @@ metadata:
   namespace: crossbell
 stringData:
   SECRET_KEY_BASE: $SECRET_KEY_BASE
-  COIN: ETH
+  COIN: CSB
   ETHEREUM_JSONRPC_VARIANT: geth
   ETHEREUM_JSONRPC_HTTP_URL: https://rpc.crossbell.io/
   DATABASE_URL: $DATABASE_URL
@@ -40,8 +40,11 @@ spec:
           imagePullPolicy: Always
           name: blockscout
           command:
-            - mix
-            - phx.server
+          - mix
+          - do
+          - ecto.create,
+          - ecto.migrate,
+          - phx.server
           envFrom:
             - secretRef:
                 name: blockscout-secret
