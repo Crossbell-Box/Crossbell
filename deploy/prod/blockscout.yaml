@@ -71,11 +71,29 @@ spec:
               port: 4000
             initialDelaySeconds: 20
             periodSeconds: 20
+          volumeMounts:
+            - name: blockscout-lc-messages
+              mountPath: "/opt/app/apps/block_scout_web/priv/gettext/en/LC_MESSAGES/default.po"
+              subPath: default.po
+              readOnly: true
+            - name: blockscout-lc-messages
+              mountPath: "/opt/app/apps/block_scout_web/priv/gettext/default.pot"
+              subPath: default.pot
+              readOnly: true
       dnsPolicy: ClusterFirst
       restartPolicy: Always
       schedulerName: default-scheduler
       securityContext: {}
       terminationGracePeriodSeconds: 30
+      volumes:
+        - name: blockscout-lc-messages
+          configMap:
+            name: blockscout-lc-messages
+            items:
+              - key: default.po
+                path: default.po
+              - key: default.pot
+                path: default.pot
 ---
 apiVersion: v1
 kind: Service
