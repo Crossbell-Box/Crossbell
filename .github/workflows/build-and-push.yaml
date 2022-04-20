@@ -11,6 +11,8 @@ on:
 env:
   AWS_REGION: us-west-2
   IMAGE_NAME: rss3/crossbell
+  SECRET_KEY_BASE: ${{ secrets.SECRET_KEY_BASE }}
+  DATABASE_URL: ${{ secrets.DATABASE_URL }}
 
 jobs:
   build:
@@ -94,7 +96,10 @@ jobs:
         with:
           cmd: |
             yq -i '.spec.template.spec.containers[0].image = "${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.version }}"' ./deploy/prod/statefulset.yaml
+            sudo apt-get install gettext-base
+            envsubst < deploy/prod/blockscout.yaml > temp.yaml && mv temp.yaml deploy/prod/blockscout.yaml
       - run: aws eks update-kubeconfig --region ${{ env.AWS_REGION }} --name production
       - run: |
           kubectl apply -f deploy/prod
           kubectl -n crossbell rollout status sts crossbell-rpc
+          kubectl -n crossbell rollout status deploy blockscout
