@@ -19,11 +19,25 @@ spec:
       protocol: TCP
       port: 8545
       targetPort: 8545
-    - name: ws
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: crossbell-rpc-ws
+  namespace: crossbell
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-type: "nlb"
+spec:
+  type: LoadBalancer
+  selector:
+    app: crossbell
+    tier: rpc
+  ports:
+    - name: ws-80
+      protocol: TCP
+      port: 80
+      targetPort: 8546
+    - name: ws-8546
       protocol: TCP
       port: 8546
       targetPort: 8546
-    - name: p-tcp
-      protocol: TCP
-      port: 10001
-      targetPort: 10001
