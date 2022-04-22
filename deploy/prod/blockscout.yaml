@@ -121,7 +121,7 @@ spec:
   - web
   routes:
   - kind: Rule
-    match: Host(`blockscout.crossbell.io`) && PathPrefix(`/`)
+    match: Host(`scan.crossbell.io`) && PathPrefix(`/`)
     services:
     - name: blockscout-api
       port: 4000
