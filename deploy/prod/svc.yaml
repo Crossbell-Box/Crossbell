@@ -41,3 +41,18 @@ spec:
       protocol: TCP
       port: 8546
       targetPort: 8546
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: crossbell-rpc-ws-internal
+  namespace: crossbell
+spec:
+  selector:
+    app: crossbell
+    tier: rpc
+  ports:
+    - name: ws
+      protocol: TCP
+      port: 80
+      targetPort: 8546
