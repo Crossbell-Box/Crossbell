@@ -10,6 +10,7 @@ stringData:
   ETHEREUM_JSONRPC_VARIANT: geth
   ETHEREUM_JSONRPC_HTTP_URL: https://rpc.crossbell.io/
   DATABASE_URL: $DATABASE_URL
+  BLOCK_TRANSFORMER: clique
 type: Opaque
 ---
 apiVersion: apps/v1
