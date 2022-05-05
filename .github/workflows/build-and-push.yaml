@@ -68,7 +68,9 @@ jobs:
         with:
           cmd: |
             yq -i '.spec.template.spec.containers[0].image = "${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.version }}"' ./deploy/dev/statefulset.yaml
-      - run: aws eks update-kubeconfig --region ${{ env.AWS_REGION }} --name development
+      - run: |
+          aws eks update-kubeconfig --region ${{ env.AWS_REGION }} --name development
+          curl -LO https://storage.googleapis.com/kubernetes-release/release/v1.21.5/bin/linux/amd64/kubectl && chmod +x kubectl && mv kubectl /usr/local/bin/kubectl
       - run: |
           kubectl apply -f deploy/dev
           kubectl -n crossbell rollout restart sts crossbell-rpc
@@ -99,7 +101,9 @@ jobs:
       - run: |
             sudo apt-get install gettext-base
             envsubst < deploy/prod/blockscout.yaml > temp.yaml && mv temp.yaml deploy/prod/blockscout.yaml
-      - run: aws eks update-kubeconfig --region ${{ env.AWS_REGION }} --name production
+      - run: |
+          aws eks update-kubeconfig --region ${{ env.AWS_REGION }} --name production
+          curl -LO https://storage.googleapis.com/kubernetes-release/release/v1.21.5/bin/linux/amd64/kubectl && chmod +x kubectl && mv kubectl /usr/local/bin/kubectl
       - run: |
           kubectl apply -f deploy/prod
           kubectl -n crossbell rollout status sts crossbell-rpc
