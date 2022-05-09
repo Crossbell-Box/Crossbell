@@ -106,5 +106,6 @@ jobs:
           curl -LO https://storage.googleapis.com/kubernetes-release/release/v1.21.5/bin/linux/amd64/kubectl && chmod +x kubectl && mv kubectl /usr/local/bin/kubectl
       - run: |
           kubectl apply -f deploy/prod
+          kubectl -n crossbell rollout restart deploy/blockscout
           kubectl -n crossbell rollout status sts crossbell-rpc
           kubectl -n crossbell rollout status deploy blockscout
