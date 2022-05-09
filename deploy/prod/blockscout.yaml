@@ -12,7 +12,7 @@ stringData:
   DATABASE_URL: $DATABASE_URL
   BLOCK_TRANSFORMER: clique
   LOGO: /images/csb-yellow-no-bg.svg
-  SUBNETWORK: CrossBell
+  SUBNETWORK: Crossbell
   NETWORK: ""
 type: Opaque
 ---

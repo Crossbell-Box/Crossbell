@@ -6726,7 +6726,7 @@ data:
       @issue_url "https://github.com/blockscout/blockscout/issues/new"
       @default_other_networks [
         %{
-          title: "CrossBell",
+          title: "Crossbell",
           url: "https://scan.crossbell.io/"
         },
         %{

@@ -1,5 +1,5 @@
 # build and push docker image to docker hub
-name: RSS3-CrossBell Docker Build
+name: RSS3-Crossbell Docker Build
 
 on:
   push:
