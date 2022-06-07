@@ -14,6 +14,8 @@ stringData:
   LOGO: /images/csb-yellow-no-bg.svg
   SUBNETWORK: Crossbell
   NETWORK: ""
+  INDEXER_MEMORY_LIMIT: "4"
+  INDEXER_DISABLE_CATALOGED_TOKEN_UPDATER_FETCHER: "true"
 type: Opaque
 ---
 apiVersion: apps/v1
