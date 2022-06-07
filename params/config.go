@@ -27,7 +27,7 @@ import (
 
 // Genesis hashes to enforce below configs on.
 var (
-	MainnetGenesisHash = common.HexToHash("0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3") // Update genesis hash after generating genesis json
+	MainnetGenesisHash = common.HexToHash("0xcd868ed3b2e68bc62e9631e788ad1f6dd52e960f9f0983fcf92b3b75bf46695a") // Update genesis hash after generating genesis json
 	RinkebyGenesisHash = common.HexToHash("0x6341fd3daf94b748c72ced5a5b26028f2474f5f00d824504e4fa37a75767e177")
 )
 
