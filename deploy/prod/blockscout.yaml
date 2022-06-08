@@ -16,6 +16,7 @@ stringData:
   NETWORK: ""
   INDEXER_MEMORY_LIMIT: "4"
   INDEXER_DISABLE_CATALOGED_TOKEN_UPDATER_FETCHER: "true"
+  BLOCKSCOUT_HOST: "https://scan.crossbell.io/"
 type: Opaque
 ---
 apiVersion: apps/v1
