@@ -217,6 +217,9 @@ func GenerateChain(config *params.ChainConfig, parent *types.Block, engine conse
 		if config.DAOForkSupport && config.DAOForkBlock != nil && config.DAOForkBlock.Cmp(b.header.Number) == 0 {
 			misc.ApplyDAOHardFork(statedb)
 		}
+		if config.IssueBlock != nil && config.IssueBlock.Cmp(b.header.Number) == 0 {
+			misc.ApplyIssueHardFork(statedb)
+		}
 		poa, isPoA := engine.(consensus.Clique)
 		if isPoA {
 			if err := poa.PreHandle(chainreader, b.header, statedb); err != nil {
