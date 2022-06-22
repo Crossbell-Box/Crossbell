@@ -8,7 +8,7 @@ stringData:
   COIN: CSB
   COIN_NAME: CSB
   ETHEREUM_JSONRPC_VARIANT: geth
-  ETHEREUM_JSONRPC_HTTP_URL: https://rpc.crossbell.io/
+  ETHEREUM_JSONRPC_HTTP_URL: http://crossbell-rpc-internal.crossbell/
   DATABASE_URL: $DATABASE_URL
   BLOCK_TRANSFORMER: clique
   LOGO: /images/csb-yellow-no-bg.svg
