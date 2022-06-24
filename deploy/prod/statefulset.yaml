@@ -29,7 +29,7 @@ spec:
             - --http
             - --http.port=8545
             - --http.addr=0.0.0.0
-            - --http.api=debug,net,eth,web3,txpool
+            - --http.api=net,eth,web3,txpool
             - --ws
             - --ws.addr=0.0.0.0
             - --ws.port=8546

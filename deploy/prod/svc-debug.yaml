@@ -1,0 +1,73 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: crossbell-rpc-debug
+  namespace: crossbell
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-type: "nlb"
+spec:
+  type: LoadBalancer
+  selector:
+    app: crossbell
+    tier: rpc-debug
+  ports:
+    - name: http-80
+      protocol: TCP
+      port: 80
+      targetPort: 8545
+    - name: http-8545
+      protocol: TCP
+      port: 8545
+      targetPort: 8545
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: crossbell-rpc-ws-debug
+  namespace: crossbell
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-type: "nlb"
+spec:
+  type: LoadBalancer
+  selector:
+    app: crossbell
+    tier: rpc-debug
+  ports:
+    - name: ws-80
+      protocol: TCP
+      port: 80
+      targetPort: 8546
+    - name: ws-8546
+      protocol: TCP
+      port: 8546
+      targetPort: 8546
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: crossbell-rpc-ws-internal-debug
+  namespace: crossbell
+spec:
+  selector:
+    app: crossbell
+    tier: rpc-debug
+  ports:
+    - name: ws
+      protocol: TCP
+      port: 80
+      targetPort: 8546
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: crossbell-rpc-internal-debug
+  namespace: crossbell
+spec:
+  selector:
+    app: crossbell
+    tier: rpc-debug
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: 8545
