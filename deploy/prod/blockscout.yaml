@@ -61,8 +61,8 @@ spec:
               protocol: TCP
           resources:
             requests:
-              memory: "1000Mi"
-              cpu: "1000m"
+              memory: "800Mi"
+              cpu: "200m"
             limits:
               memory: "2500Mi"
               cpu: "2500m"
