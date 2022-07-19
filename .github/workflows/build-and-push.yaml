@@ -9,10 +9,16 @@ on:
       - 'v*.*.*'
 
 env:
-  AWS_REGION: us-west-2
   IMAGE_NAME: rss3/crossbell
   SECRET_KEY_BASE: ${{ secrets.SECRET_KEY_BASE }}
   DATABASE_URL: ${{ secrets.DATABASE_URL }}
+  REGION_ID: us-east-1
+  DEV_ACK_CLUSTER_ID: cd1d0ffc40b5242b39ddda1864e71e30d
+  PROD_ACK_CLUSTER_ID: cfc647c22fd6848b5a602ad4d7470632b
+  VALUES: grafana/prod/values.yaml
+  RELEASE: grafana
+  CHART: grafana/grafana
+  NS: guardian
 
 jobs:
   build:
@@ -57,20 +63,19 @@ jobs:
         uses: docker/metadata-action@v3
         with:
           images: ${{ env.IMAGE_NAME }}
-      - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v1
+      - name: Set K8s context
+        uses: aliyun/ack-set-context@v1
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ${{ env.AWS_REGION }}
+          access-key-id: "${{ secrets.ACCESS_KEY_ID }}"
+          access-key-secret: "${{ secrets.ACCESS_KEY_SECRET }}"
+          cluster-id: "${{ env.DEV_ACK_CLUSTER_ID }}"
       - name: Replace image field
         uses: mikefarah/yq@master
         with:
           cmd: |
             yq -i '.spec.template.spec.containers[0].image = "${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.version }}"' ./deploy/dev/statefulset.yaml
       - run: |
-          aws eks update-kubeconfig --region ${{ env.AWS_REGION }} --name development
-          curl -LO https://storage.googleapis.com/kubernetes-release/release/v1.21.5/bin/linux/amd64/kubectl && chmod +x kubectl && mv kubectl /usr/local/bin/kubectl
+          curl -LO https://storage.googleapis.com/kubernetes-release/release/v1.22.10/bin/linux/amd64/kubectl && chmod +x kubectl && mv kubectl /usr/local/bin/kubectl
       - run: |
           kubectl apply -f deploy/dev
           kubectl -n crossbell rollout restart sts crossbell-rpc
@@ -87,12 +92,12 @@ jobs:
         uses: docker/metadata-action@v3
         with:
           images: ${{ env.IMAGE_NAME }}
-      - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v1
+      - name: Set K8s context
+        uses: aliyun/ack-set-context@v1
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ${{ env.AWS_REGION }}
+          access-key-id: "${{ secrets.ACCESS_KEY_ID }}"
+          access-key-secret: "${{ secrets.ACCESS_KEY_SECRET }}"
+          cluster-id: "${{ env.DEV_ACK_CLUSTER_ID }}"
       - name: Replace image field
         uses: mikefarah/yq@master
         with:
@@ -102,8 +107,7 @@ jobs:
             sudo apt-get install gettext-base
             envsubst < deploy/prod/blockscout.yaml > temp.yaml && mv temp.yaml deploy/prod/blockscout.yaml
       - run: |
-          aws eks update-kubeconfig --region ${{ env.AWS_REGION }} --name production
-          curl -LO https://storage.googleapis.com/kubernetes-release/release/v1.21.5/bin/linux/amd64/kubectl && chmod +x kubectl && mv kubectl /usr/local/bin/kubectl
+          curl -LO https://storage.googleapis.com/kubernetes-release/release/v1.22.10/bin/linux/amd64/kubectl && chmod +x kubectl && mv kubectl /usr/local/bin/kubectl
       - run: |
           kubectl apply -f deploy/prod
           kubectl -n crossbell rollout restart deploy/blockscout
