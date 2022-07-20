@@ -97,7 +97,7 @@ jobs:
         with:
           access-key-id: "${{ secrets.ACCESS_KEY_ID }}"
           access-key-secret: "${{ secrets.ACCESS_KEY_SECRET }}"
-          cluster-id: "${{ env.DEV_ACK_CLUSTER_ID }}"
+          cluster-id: "${{ env.PROD_ACK_CLUSTER_ID }}"
       - name: Replace image field
         uses: mikefarah/yq@master
         with:
