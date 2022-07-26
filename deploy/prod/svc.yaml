@@ -4,6 +4,7 @@ metadata:
   name: crossbell-rpc
   namespace: crossbell
   annotations:
+    # rpc.crossbell.io
     service.beta.kubernetes.io/alibaba-cloud-loadbalancer-name: "crossbell-rpc"
     service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: "slb.s1.small"
 spec:
@@ -27,6 +28,7 @@ metadata:
   name: crossbell-rpc-ws
   namespace: crossbell
   annotations:
+    # rpc-ws.crossbell.io
     service.beta.kubernetes.io/alibaba-cloud-loadbalancer-name: "crossbell-rpc-ws"
     service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: "slb.s1.small"
 spec:
