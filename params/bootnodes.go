@@ -21,20 +21,10 @@ import "github.com/ethereum/go-ethereum/common"
 // MainnetBootnodes are the enode URLs of the P2P bootstrap nodes running on
 // the main Ethereum network.
 var MainnetBootnodes = []string{
-	// Ethereum Foundation Go Bootnodes
-	"enode://571369f280bc4c2164655ec9f3b7c0c400c6c24e15e509147e2ea559ed3b8906265151d2f4594c1ef7d5b951bbffddb3ccca2dee3fa5dee101e41aa19940b0c1@34.214.114.59:10001", // bootnode-aws-ap-southeast-1-001
-	"enode://ae7d615a475f935a26175d5698abbf1c154df8a9f773f83c8197a23d35995296fea90007ddc60508f8f691424aff7ff888b14ef589a289a02932e8b136d12315@54.202.178.227:10001",
-	"enode://5d7d648a1b6f2ef0ecb2ada2e77ca2ee0910597bd2cda1259e8715ba10c3b3570bd2c0e64b29daf7cdd9568df3bb2d8c8519a135786a2fda0fa0b8d70a755b10@34.220.5.58:10001",
-	"enode://f5114e0140406bb21fc0baa050c0f9f60cc3ce0c680192e37683de025c3ea0575b03bf261398d62d73c4cd42ccb2665cec7a46449efef6ab9af9bf65207db742@34.209.69.246:10001",
-}
-
-// SepoliaBootnodes are the enode URLs of the P2P bootstrap nodes running on the
-// Sepolia test network.
-var SepoliaBootnodes = []string{
-	// geth
-	"enode://9246d00bc8fd1742e5ad2428b80fc4dc45d786283e05ef6edbd9002cbc335d40998444732fbe921cb88e1d2c73d1b1de53bae6a2237996e9bfe14f871baf7066@18.168.182.86:30303",
-	// besu
-	"enode://ec66ddcf1a974950bd4c782789a7e04f8aa7110a72569b6e65fcd51e937e74eed303b1ea734e4d19cfaec9fbff9b6ee65bf31dcb50ba79acce9dd63a6aca61c7@52.14.151.177:30303",
+	"enode://cfb43dd7973f7aab95005c011d7cfd1a9af5f2ddedb8e4b344d4160b3f8ea626b72929152176d5ea88566ad783ea56564c3d5fa615bd4ef526c669dc905e10e6@47.90.246.239:10001",
+	"enode://f8ff9ecafda3b45b6824cec1c58994d3665407fbec2310f15b003859815065d202228ec62445454a52ebdbbb531bcf3603615b40c88ba0f31ef249663c93c1ad@47.89.189.145:10001",
+	"enode://3ecb7708506096614fa61d21569822d38281760243f058603a976dafc3ac361d3aa7f27ce0f424ea67c12ba311264707cd31fc5d4a18ec2648ed5369865f1ea0@47.252.12.53:10001",
+	"enode://af43396c80ab2337e812878b7196825fa3475594ed87833383be8a58627b9d6073bb70b86815226669e181ac8afdb89aa428d424da5b5acf6ccab911cd069fb0@47.252.6.207:10001",
 }
 
 // RinkebyBootnodes are the enode URLs of the P2P bootstrap nodes running on the

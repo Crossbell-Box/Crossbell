@@ -59,7 +59,7 @@ var (
 		PetersburgBlock:     big.NewInt(0),
 		IstanbulBlock:       big.NewInt(0),
 		DeveloperBlock:      big.NewInt(1),
-		IssueBlock:          big.NewInt(100000000), // modify it before upgrade
+		IssueBlock:          big.NewInt(1000000000), // modify it before upgrade
 		Clique: &CliqueConfig{
 			Period: 1,
 			Epoch:  30000,
