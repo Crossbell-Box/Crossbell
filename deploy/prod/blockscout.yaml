@@ -44,14 +44,14 @@ spec:
         tier: api
     spec:
       containers:
-        - image: blockscout/blockscout:latest
+        - image: blockscout/blockscout:4.1.4
           imagePullPolicy: Always
           name: blockscout
           command:
           - mix
           - do
-          - ecto.create,
-          - ecto.migrate,
+          # - ecto.create,
+          # - ecto.migrate,
           - phx.server
           envFrom:
             - secretRef:
