@@ -107,5 +107,5 @@ jobs:
       - run: |
           kubectl apply -f deploy/prod
           kubectl -n crossbell rollout restart deploy/blockscout
-          kubectl -n crossbell rollout status sts crossbell-rpc
+          kubectl -n crossbell rollout status daemonset crossbell-rpc
           kubectl -n crossbell rollout status deploy blockscout
