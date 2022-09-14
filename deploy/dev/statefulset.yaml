@@ -40,6 +40,7 @@ spec:
             - -gcmode=archive
             - --txpool.pricelimit=0
             - --cache=1024
+            - --rpc.evmtimeout=10s
           ports:
             - containerPort: 10001
               protocol: UDP
