@@ -50,11 +50,11 @@ spec:
               protocol: TCP
           resources:
             requests:
-              memory: "1000Mi"
-              cpu: "1"
-            limits:
               memory: "2000Mi"
               cpu: "2"
+            limits:
+              memory: "6000Mi"
+              cpu: "6"
           terminationMessagePath: /dev/termination-log
           terminationMessagePolicy: File
           readinessProbe:
