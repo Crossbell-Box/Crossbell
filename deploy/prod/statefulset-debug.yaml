@@ -39,6 +39,8 @@ spec:
             - --syncmode=full
             - -gcmode=archive
             - --cache=1024
+            - --gpo.blocks=2
+            - --gpo.maxprice=2000000000
           ports:
             - containerPort: 10001
               protocol: UDP
