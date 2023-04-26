@@ -22,7 +22,7 @@ spec:
       nodeSelector:
         rss3.io/usage: crossbell-rpc-ds
       containers:
-        - image: rss3/crossbell:v1.10.27
+        - image: $IMAGE_TAG_REALEASE
           imagePullPolicy: Always
           name: crossbell-rpc
           command:

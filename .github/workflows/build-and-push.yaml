@@ -19,6 +19,8 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
     steps:
       -
         name: Checkout
@@ -54,58 +56,37 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v2
-      - name: docker meta
-        id: meta
-        uses: docker/metadata-action@v3
-        with:
-          images: ${{ env.IMAGE_NAME }}
       - name: Set K8s context
         uses: aliyun/ack-set-context@v1
         with:
           access-key-id: "${{ secrets.ACCESS_KEY_ID }}"
           access-key-secret: "${{ secrets.ACCESS_KEY_SECRET }}"
           cluster-id: "${{ env.DEV_ACK_CLUSTER_ID }}"
-      - name: Replace image field
-        uses: mikefarah/yq@master
-        with:
-          cmd: |
-            yq -i '.spec.template.spec.containers[0].image = "${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.version }}"' ./deploy/dev/statefulset.yaml
       - run: |
+          wget https://github.com/mikefarah/yq/releases/download/v4.25.1/yq_linux_amd64.tar.gz -O - | tar xz && mv yq_linux_amd64 /usr/local/bin/yq
           curl -LO https://storage.googleapis.com/kubernetes-release/release/v1.22.10/bin/linux/amd64/kubectl && chmod +x kubectl && mv kubectl /usr/local/bin/kubectl
-      - run: |
-          kubectl apply -f deploy/dev
-          kubectl -n crossbell rollout restart sts crossbell-rpc
-          kubectl -n crossbell rollout status sts crossbell-rpc
+      - env:
+          IMAGE_TAG_RELEASE: ${{ env.IMAGE_NAME }}:${{ needs.build.outputs.version }}
+        run: |
+          sh apply.sh deploy/prod/*
+
   deploy-prod:
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
-    needs: deploy-dev
+    needs: [build, deploy-dev]
     steps:
       - name: Checkout
         uses: actions/checkout@v2
-      - name: docker meta
-        id: meta
-        uses: docker/metadata-action@v3
-        with:
-          images: ${{ env.IMAGE_NAME }}
       - name: Set K8s context
         uses: aliyun/ack-set-context@v1
         with:
           access-key-id: "${{ secrets.ACCESS_KEY_ID }}"
           access-key-secret: "${{ secrets.ACCESS_KEY_SECRET }}"
           cluster-id: "${{ env.PROD_ACK_CLUSTER_ID }}"
-      - name: Replace image field
-        uses: mikefarah/yq@master
-        with:
-          cmd: |
-            yq -i '.spec.template.spec.containers[0].image = "${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.version }}"' ./deploy/prod/daemonset.yaml
       - run: |
-            sudo apt-get install gettext-base
-            envsubst < deploy/prod/blockscout.yaml > temp.yaml && mv temp.yaml deploy/prod/blockscout.yaml
-      - run: |
+          wget https://github.com/mikefarah/yq/releases/download/v4.25.1/yq_linux_amd64.tar.gz -O - | tar xz && mv yq_linux_amd64 /usr/local/bin/yq
           curl -LO https://storage.googleapis.com/kubernetes-release/release/v1.22.10/bin/linux/amd64/kubectl && chmod +x kubectl && mv kubectl /usr/local/bin/kubectl
-      - run: |
-          kubectl apply -f deploy/prod
-          kubectl -n crossbell rollout restart deploy/blockscout
-          kubectl -n crossbell rollout status daemonset crossbell-rpc
-          kubectl -n crossbell rollout status deploy blockscout
+      - env:
+          IMAGE_TAG_RELEASE: ${{ env.IMAGE_NAME }}:${{ needs.build.outputs.version }}
+        run: |
+          sh apply.sh deploy/prod/*
