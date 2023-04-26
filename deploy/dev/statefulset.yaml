@@ -18,7 +18,7 @@ spec:
     spec:
       terminationGracePeriodSeconds: 30
       containers:
-        - image: rss3/crossbell:master
+        - image: $IMAGE_TAG_REALEASE
           imagePullPolicy: Always
           name: crossbell-rpc
           command:
