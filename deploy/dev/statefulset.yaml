@@ -18,7 +18,7 @@ spec:
     spec:
       terminationGracePeriodSeconds: 30
       containers:
-        - image: $IMAGE_TAG_REALEASE
+        - image: $IMAGE_TAG_RELEASE
           imagePullPolicy: Always
           name: crossbell-rpc
           command:
