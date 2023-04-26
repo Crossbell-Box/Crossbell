@@ -43,8 +43,8 @@ spec:
             - --syncmode=full
             - -gcmode=archive
             - --cache=1024
-            - --gpo.blocks=2
-            - --gpo.maxprice=2000000000
+            - --gpo.blocks=1
+            - --gpo.maxprice=1000000000
           ports:
             - containerPort: 10001
               hostPort: 10001
