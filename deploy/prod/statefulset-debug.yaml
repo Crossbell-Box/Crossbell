@@ -16,6 +16,8 @@ spec:
         app: crossbell
         tier: rpc-debug
     spec:
+      nodeSelector:
+        node.csi.alibabacloud.com/disktype.cloud_efficiency: available
       terminationGracePeriodSeconds: 30
       containers:
         - image: $IMAGE_TAG_RELEASE
