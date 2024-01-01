@@ -25,8 +25,8 @@ jobs:
       tag: sha-${{ github.sha }}
       cluster: dev
       namespace: crossbell
-      releaseName: rpc
-      revision: main
+      releaseName: crossbell-rpc
+      revision: master
       dir: deploy/dev
     secrets: inherit
   deploy-prod:
@@ -39,7 +39,7 @@ jobs:
       tag: sha-${{ github.sha }}
       cluster: prod
       namespace: crossbell
-      releaseName: rpc
-      revision: main
+      releaseName: crossbell-rpc
+      revision: master
       dir: deploy/prod
     secrets: inherit
