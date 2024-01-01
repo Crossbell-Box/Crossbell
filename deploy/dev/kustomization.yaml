@@ -3,5 +3,4 @@ kind: Kustomization
 
 resources:
   - statefulset.yaml
-  - config.yaml
   - svc.yaml
