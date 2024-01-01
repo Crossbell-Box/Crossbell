@@ -60,6 +60,7 @@ spec:
       name: data
     spec:
       storageClassName: "standard"
+      accessModes: [ "ReadWriteOnce" ]
       resources:
         requests:
           storage: 500Gi
