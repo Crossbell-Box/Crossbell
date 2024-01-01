@@ -13,7 +13,7 @@ spec:
   template:
     metadata:
       labels:
-        chain: crossbell
+        app: crossbell
         tier: rpc
     spec:
       terminationGracePeriodSeconds: 30
@@ -54,10 +54,11 @@ spec:
             - name: data
               mountPath: "/data"
   volumeClaimTemplates:
-  - metadata:
+  - apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata:
       name: data
     spec:
-      accessModes: [ "ReadWriteOnce" ]
       storageClassName: "standard"
       resources:
         requests:
