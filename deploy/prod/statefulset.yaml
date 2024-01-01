@@ -1,5 +1,5 @@
 apiVersion: apps/v1
-kind: DaemonSet
+kind: StatefulSet
 metadata:
   name: crossbell-rpc
   namespace: crossbell
@@ -8,21 +8,17 @@ spec:
     matchLabels:
       app: crossbell
       tier: rpc
+  serviceName: "crossbell-rpc"
+  replicas: 3
   template:
     metadata:
       labels:
         app: crossbell
         tier: rpc
     spec:
-      tolerations:
-      - key: "rss3.io/usage"
-        operator: "Equal"
-        value: "crossbell-rpc-ds"
-        effect: "NoSchedule"
-      nodeSelector:
-        rss3.io/usage: crossbell-rpc-ds
+      terminationGracePeriodSeconds: 30
       containers:
-        - image: $IMAGE_TAG_RELEASE
+        - image: rss3/crossbell
           imagePullPolicy: Always
           name: crossbell-rpc
           command:
@@ -47,16 +43,10 @@ spec:
             - --gpo.maxprice=1000000000
           ports:
             - containerPort: 10001
-              hostPort: 10001
               protocol: UDP
             - containerPort: 10001
-              hostPort: 10001
               protocol: TCP
             - containerPort: 8545
-              hostPort: 8545
-              protocol: TCP
-            - containerPort: 8546
-              hostPort: 8546
               protocol: TCP
           resources:
             requests:
@@ -80,16 +70,14 @@ spec:
           volumeMounts:
             - name: data
               mountPath: "/data"
-      dnsPolicy: ClusterFirst
-      restartPolicy: Always
-      schedulerName: default-scheduler
-      terminationGracePeriodSeconds: 60
-      volumes:
-      - name: data
-        hostPath:
-          path: /data
-  updateStrategy:
-    rollingUpdate:
-      maxSurge: 0
-      maxUnavailable: 1
-    type: RollingUpdate
+  volumeClaimTemplates:
+  - apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata:
+      name: data
+    spec:
+      storageClassName: "premium-rwo"
+      accessModes: [ "ReadWriteOnce" ]
+      resources:
+        requests:
+          storage: 500Gi

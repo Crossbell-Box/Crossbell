@@ -32,7 +32,7 @@ spec:
             - --http.api=debug,net,eth,web3,txpool
             - --ws
             - --ws.addr=0.0.0.0
-            - --ws.port=8546
+            - --ws.port=8545
             - --http.corsdomain=*
             - --http.vhosts=*
             - --rpc.allow-unprotected-txs

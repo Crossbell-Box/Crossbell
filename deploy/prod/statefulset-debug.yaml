@@ -17,11 +17,6 @@ spec:
         tier: rpc-debug
     spec:
       terminationGracePeriodSeconds: 30
-      tolerations:
-        - key: rss3.io/usage
-          operator: Equal
-          value: crossbell-rpc-debug
-          effect: NoSchedule
       containers:
         - image: rss3/crossbell
           imagePullPolicy: Always
@@ -37,7 +32,7 @@ spec:
             - --http.api=debug,net,eth,web3,txpool
             - --ws
             - --ws.addr=0.0.0.0
-            - --ws.port=8546
+            - --ws.port=8545
             - --http.corsdomain=*
             - --http.vhosts=*
             - --rpc.allow-unprotected-txs
@@ -52,8 +47,6 @@ spec:
             - containerPort: 10001
               protocol: TCP
             - containerPort: 8545
-              protocol: TCP
-            - containerPort: 8546
               protocol: TCP
           resources:
             requests:
@@ -82,7 +75,7 @@ spec:
       name: data
     spec:
       accessModes: [ "ReadWriteOnce" ]
-      storageClassName: "alicloud-disk-efficiency"
+      storageClassName: "premium-rwo"
       resources:
         requests:
           storage: 500Gi
