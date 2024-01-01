@@ -16,18 +16,14 @@ spec:
         app: crossbell
         tier: rpc-debug
     spec:
-      nodeSelector:
-        node.csi.alibabacloud.com/disktype.cloud_efficiency: available
       terminationGracePeriodSeconds: 30
-      nodeSelector:
-        rss3.io/usage: crossbell-rpc-debug
       tolerations:
         - key: rss3.io/usage
           operator: Equal
           value: crossbell-rpc-debug
           effect: NoSchedule
       containers:
-        - image: $IMAGE_TAG_RELEASE
+        - image: rss3/crossbell
           imagePullPolicy: Always
           name: crossbell-rpc-debug
           command:

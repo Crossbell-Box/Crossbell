@@ -13,42 +13,23 @@ spec:
   template:
     metadata:
       labels:
-        app: crossbell
+        chain: crossbell
         tier: rpc
     spec:
       terminationGracePeriodSeconds: 30
       containers:
-        - image: $IMAGE_TAG_RELEASE
+        - image: rss3/crossbell
           imagePullPolicy: Always
           name: crossbell-rpc
-          command:
-            - geth
-            - --datadir=/data
-            - --networkid=3737
-            - --port=10001
-            - --http
-            - --http.port=8545
-            - --http.addr=0.0.0.0
-            - --http.api=debug,net,eth,web3,txpool
-            - --ws
-            - --ws.addr=0.0.0.0
-            - --ws.port=8546
-            - --http.corsdomain=*
-            - --http.vhosts=*
-            - --rpc.allow-unprotected-txs
-            - --syncmode=full
-            - -gcmode=archive
-            - --txpool.pricelimit=0
-            - --cache=1024
-            - --rpc.evmtimeout=10s
+          envFrom:
+            - configMapRef:
+                name: crossbell-rpc
           ports:
             - containerPort: 10001
               protocol: UDP
             - containerPort: 10001
               protocol: TCP
             - containerPort: 8545
-              protocol: TCP
-            - containerPort: 8546
               protocol: TCP
           resources:
             requests:
@@ -77,7 +58,7 @@ spec:
       name: data
     spec:
       accessModes: [ "ReadWriteOnce" ]
-      storageClassName: "alicloud-disk-efficiency"
+      storageClassName: "standard"
       resources:
         requests:
           storage: 500Gi
