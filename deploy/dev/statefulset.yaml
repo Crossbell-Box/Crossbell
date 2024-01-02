@@ -15,6 +15,10 @@ spec:
       labels:
         app: crossbell
         tier: rpc
+      annotations:
+        prometheus.io/path: /debug/metrics/prometheus
+        prometheus.io/port: "metrics"
+        prometheus.io/scrape: "true"
     spec:
       terminationGracePeriodSeconds: 30
       containers:
@@ -52,6 +56,9 @@ spec:
               protocol: TCP
             - containerPort: 8545
               protocol: TCP
+            - containerPort: 6060
+              protocol: TCP
+              name: metrics
           resources:
             requests:
               memory: "1000Mi"
