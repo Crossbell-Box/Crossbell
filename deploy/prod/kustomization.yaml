@@ -5,3 +5,4 @@ resources:
   - statefulset.yaml
   - statefulset-debug.yaml
   - svc-debug.yaml
+  - svc.yaml
