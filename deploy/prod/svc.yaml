@@ -1,67 +1,68 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: crossbell-rpc
+  name: crossbell-rpc-0
   namespace: crossbell
   annotations:
-    # rpc.crossbell.io
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-name: "crossbell-rpc"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: "slb.s1.small"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-persistence-timeout: "1800"
+    # test-rpc.crossbell.io
+    cloud.google.com/l4-rbs: "enabled"
+    networking.gke.io/internal-load-balancer-subnet: "prod-loadbalancer"
+    networking.gke.io/internal-load-balancer-allow-global-access: "true"
 spec:
   type: LoadBalancer
   selector:
     app: crossbell
     tier: rpc
+    statefulset.kubernetes.io/pod-name: crossbell-rpc-0
   ports:
-    - name: http-80
+    - name: rpc
       protocol: TCP
       port: 80
-      targetPort: 8545
-    - name: http-8545
-      protocol: TCP
-      port: 8545
       targetPort: 8545
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: crossbell-rpc-ws
+  name: crossbell-rpc-1
   namespace: crossbell
   annotations:
-    # rpc-ws.crossbell.io
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-name: "crossbell-rpc-ws"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-spec: "slb.s1.small"
-    service.beta.kubernetes.io/alibaba-cloud-loadbalancer-persistence-timeout: "1800"
+    # test-rpc.crossbell.io
+    cloud.google.com/l4-rbs: "enabled"
+    networking.gke.io/internal-load-balancer-subnet: "prod-loadbalancer"
+    networking.gke.io/internal-load-balancer-allow-global-access: "true"
 spec:
   type: LoadBalancer
   selector:
     app: crossbell
     tier: rpc
+    statefulset.kubernetes.io/pod-name: crossbell-rpc-1
   ports:
-    - name: ws-80
+    - name: rpc
       protocol: TCP
       port: 80
-      targetPort: 8546
-    - name: ws-8546
-      protocol: TCP
-      port: 8546
-      targetPort: 8546
+      targetPort: 8545
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: crossbell-rpc-ws-internal
+  name: crossbell-rpc-2
   namespace: crossbell
+  annotations:
+    # test-rpc.crossbell.io
+    cloud.google.com/l4-rbs: "enabled"
+    networking.gke.io/internal-load-balancer-subnet: "prod-loadbalancer"
+    networking.gke.io/internal-load-balancer-allow-global-access: "true"
 spec:
+  type: LoadBalancer
   selector:
     app: crossbell
     tier: rpc
+    statefulset.kubernetes.io/pod-name: crossbell-rpc-2
   ports:
-    - name: ws
+    - name: rpc
       protocol: TCP
       port: 80
-      targetPort: 8546
+      targetPort: 8545
 ---
 apiVersion: v1
 kind: Service
@@ -71,9 +72,9 @@ metadata:
 spec:
   selector:
     app: crossbell
-    tier: rpc
+    tier: rpc-debug
   ports:
-    - name: http
+    - name: rpc
       protocol: TCP
       port: 80
       targetPort: 8545
