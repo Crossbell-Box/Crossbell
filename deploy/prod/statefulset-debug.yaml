@@ -15,6 +15,10 @@ spec:
       labels:
         app: crossbell
         tier: rpc-debug
+      annotations:
+        prometheus.io/path: /debug/metrics/prometheus
+        prometheus.io/port: "metrics"
+        prometheus.io/scrape: "true"
     spec:
       terminationGracePeriodSeconds: 30
       containers:
@@ -41,6 +45,10 @@ spec:
             - --cache=1024
             - --gpo.blocks=1
             - --gpo.maxprice=1000000000
+            - --metrics
+            - --metrics.addr=0.0.0.0
+            - --metrics.expensive
+            - --metrics.port=6060
           ports:
             - containerPort: 10001
               protocol: UDP
@@ -48,6 +56,9 @@ spec:
               protocol: TCP
             - containerPort: 8545
               protocol: TCP
+            - containerPort: 6060
+              protocol: TCP
+              name: metrics
           resources:
             requests:
               memory: "2000Mi"
