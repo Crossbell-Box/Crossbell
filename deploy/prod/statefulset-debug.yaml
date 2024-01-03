@@ -8,13 +8,15 @@ spec:
     matchLabels:
       app: crossbell
       tier: rpc-debug
+      debug: true
   serviceName: "crossbell-rpc-debug"
   replicas: 1
   template:
     metadata:
       labels:
         app: crossbell
-        tier: rpc-debug
+        tier: rpc
+        debug: true
       annotations:
         prometheus.io/path: /debug/metrics/prometheus
         prometheus.io/port: "metrics"
