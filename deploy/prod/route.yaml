@@ -1,0 +1,13 @@
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: crossbell-rpc
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`rpc.crossbell.io`) || Host(`rpc-ws.crossbell.io`)
+      services:
+        - name: crossbell-rpc-internal
+          port: 80

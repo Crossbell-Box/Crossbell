@@ -6,3 +6,4 @@ resources:
   - statefulset-debug.yaml
   - svc-debug.yaml
   - svc.yaml
+  - route.yaml

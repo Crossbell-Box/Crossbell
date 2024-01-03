@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: crossbell-external
+  name: crossbell-rpc-external
   namespace: crossbell
   annotations:
     # test-rpc.crossbell.io
@@ -22,7 +22,7 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: crossbell-internal
+  name: crossbell-rpc-internal
   namespace: crossbell
   annotations:
     networking.gke.io/load-balancer-type: "Internal"
