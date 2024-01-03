@@ -6,8 +6,8 @@ metadata:
 spec:
   selector:
     app: crossbell
-    tier: rpc-debug
-    debug: true
+    tier: rpc
+    debug: enabled
   ports:
     - name: rpc
       protocol: TCP

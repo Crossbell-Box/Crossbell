@@ -78,7 +78,7 @@ spec:
   selector:
     app: crossbell
     tier: rpc-debug
-    debug: false
+    debug: disabled
   ports:
     - name: rpc
       protocol: TCP

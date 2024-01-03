@@ -7,8 +7,8 @@ spec:
   selector:
     matchLabels:
       app: crossbell
-      tier: rpc-debug
-      debug: true
+      tier: rpc
+      debug: enabled
   serviceName: "crossbell-rpc-debug"
   replicas: 1
   template:
@@ -16,7 +16,7 @@ spec:
       labels:
         app: crossbell
         tier: rpc
-        debug: true
+        debug: enabled
       annotations:
         prometheus.io/path: /debug/metrics/prometheus
         prometheus.io/port: "metrics"
