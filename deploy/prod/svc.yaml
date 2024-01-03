@@ -77,7 +77,7 @@ metadata:
 spec:
   selector:
     app: crossbell
-    tier: rpc-debug
+    tier: rpc
     debug: disabled
   ports:
     - name: rpc
