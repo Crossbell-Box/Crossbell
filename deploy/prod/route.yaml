@@ -7,7 +7,24 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`rpc.crossbell.io`) || Host(`rpc-ws.crossbell.io`)
+      match: Host(`rpc.crossbell.io`)
       services:
         - name: crossbell-rpc-internal
           port: 80
+    - kind: Rule
+      match: Host(`rpc-ws.crossbell.io`)
+      services:
+        - name: crossbell-rpc-internal
+          port: 80
+      middlewares:
+        - name: crossbell-rpc-websocket
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: crossbell-rpc-websocket
+spec:
+  headers:
+    customRequestHeaders:
+      Connection: keep-alive, Upgrade
+      Upgrade: WebSocket
