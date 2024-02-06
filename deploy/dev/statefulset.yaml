@@ -17,7 +17,7 @@ spec:
         tier: rpc
       annotations:
         prometheus.io/path: /debug/metrics/prometheus
-        prometheus.io/port: "metrics"
+        prometheus.io/port: "6060"
         prometheus.io/scrape: "true"
     spec:
       terminationGracePeriodSeconds: 30
