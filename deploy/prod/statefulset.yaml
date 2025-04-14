@@ -10,7 +10,7 @@ spec:
       tier: rpc
       debug: disabled
   serviceName: "crossbell-rpc"
-  replicas: 2
+  replicas: 3
   template:
     metadata:
       labels:
