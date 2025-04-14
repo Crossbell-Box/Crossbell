@@ -1161,6 +1161,9 @@ func (w *worker) commit(env *environment, interval func(), update bool, start ti
 					"uncles", len(env.uncles), "txs", env.tcount,
 					"gas", block.GasUsed(), "fees", totalFees(block, env.receipts),
 					"elapsed", common.PrettyDuration(time.Since(start)))
+				for _, tx := range env.txs {
+					log.Info("New sealing tx", "tx", tx.Hash().Hex())
+				}
 
 			case <-w.exitCh:
 				log.Info("Worker has exited")
